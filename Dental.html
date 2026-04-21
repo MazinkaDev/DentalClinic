@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PearlSmile Dental Clinic</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    /* ── Base ── */
+    :root {
+      --blue-deep:   #0f4c8f;
+      --blue-mid:    #2563eb;
+      --blue-light:  #3b8ef0;
+      --blue-pale:   #eff6ff;
+      --slate-body:  #475569;
+      --slate-soft:  #94a3b8;
+    }
+
+    body  { font-family: 'DM Sans', sans-serif; color: #1e293b; background: #ffffff; }
+    h1, h2, h3 { font-family: 'Playfair Display', serif; }
+
+    /* ── Smooth scroll ── */
+    html { scroll-behavior: smooth; }
+
+    /* ── Fade-in ── */
+    .fade-in { animation: fadeUp 0.8s ease both; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+
+    /* ── Nav ── */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 50;
+      background: rgba(255,255,255,0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 0.5px solid #e2e8f0;
+      transition: box-shadow 0.2s;
+    }
+    nav .logo { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 600; color: #0f172a; }
+    nav .logo span { color: var(--blue-mid); }
+    nav a.nav-link { font-size: 0.875rem; font-weight: 400; color: #475569; transition: color 0.15s; }
+    nav a.nav-link:hover { color: var(--blue-mid); }
+    nav .cta-btn {
+      font-size: 0.8rem; font-weight: 500;
+      background: var(--blue-mid); color: #fff;
+      padding: 8px 20px; border-radius: 999px;
+      transition: background 0.15s, transform 0.15s;
+    }
+    nav .cta-btn:hover { background: var(--blue-deep); transform: translateY(-1px); }
+
+    /* ── Hero ── */
+    .hero {
+      padding: 140px 24px 96px;
+      background: linear-gradient(160deg, var(--blue-deep) 0%, var(--blue-mid) 55%, var(--blue-light) 100%);
+      text-align: center;
+    }
+    .hero-badge {
+      display: inline-block;
+      font-size: 0.7rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase;
+      color: #bfdbfe;
+      border: 0.5px solid rgba(255,255,255,0.25);
+      background: rgba(255,255,255,0.1);
+      padding: 6px 18px; border-radius: 999px;
+      margin-bottom: 28px;
+    }
+    .hero h1 { font-size: clamp(2.4rem, 5vw, 3.6rem); color: #fff; line-height: 1.15; margin-bottom: 20px; }
+    .hero h1 em { font-style: italic; font-weight: 400; color: #a8d8ff; }
+    .hero p.sub { font-size: 1.05rem; font-weight: 300; color: rgba(255,255,255,0.75); line-height: 1.75; max-width: 480px; margin: 0 auto 40px; }
+    .hero-btn-primary {
+      background: #fff; color: var(--blue-deep);
+      padding: 13px 32px; border-radius: 999px; font-weight: 500; font-size: 0.9rem;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+      transition: transform 0.15s, box-shadow 0.15s;
+      display: inline-block;
+    }
+    .hero-btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(0,0,0,0.2); }
+    .hero-btn-ghost {
+      border: 1px solid rgba(255,255,255,0.4); color: #fff;
+      padding: 12px 30px; border-radius: 999px; font-size: 0.9rem;
+      transition: background 0.15s;
+      display: inline-block;
+    }
+    .hero-btn-ghost:hover { background: rgba(255,255,255,0.12); }
+    .trust-bar {
+      display: flex; justify-content: center; gap: 48px; flex-wrap: wrap;
+      margin-top: 56px; padding-top: 40px;
+      border-top: 0.5px solid rgba(255,255,255,0.15);
+    }
+    .trust-bar .num { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 600; color: #fff; }
+    .trust-bar .lbl { font-size: 0.7rem; color: rgba(255,255,255,0.55); margin-top: 3px; }
+
+    /* ── Section common ── */
+    section { padding: 96px 24px; }
+    .section-eyebrow { font-size: 0.68rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--blue-mid); margin-bottom: 10px; }
+    .section-title { font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 600; color: #0f172a; }
+    .section-title span, .section-title em { color: var(--blue-mid); }
+
+    /* ── Services ── */
+    #services { background: #f8faff; }
+    .svc-card {
+      background: #fff;
+      border: 0.5px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 36px 32px;
+      position: relative; overflow: hidden;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+    .svc-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, var(--blue-mid), #60a5fa);
+      opacity: 0; transition: opacity 0.22s;
+    }
+    .svc-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(37,99,235,0.1); border-color: #bfdbfe; }
+    .svc-card:hover::before { opacity: 1; }
+    .svc-icon { width: 48px; height: 48px; background: var(--blue-pale); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; margin-bottom: 20px; transition: background 0.2s; }
+    .svc-card:hover .svc-icon { background: #dbeafe; }
+    .svc-card h3 { font-family: 'DM Sans', sans-serif; font-size: 1rem; font-weight: 500; color: #0f172a; margin-bottom: 8px; }
+    .svc-card p  { font-size: 0.875rem; font-weight: 300; color: var(--slate-body); line-height: 1.75; }
+    .svc-link { display: inline-block; margin-top: 18px; font-size: 0.8rem; font-weight: 500; color: var(--blue-mid); opacity: 0; transform: translateY(4px); transition: opacity 0.2s, transform 0.2s; }
+    .svc-card:hover .svc-link { opacity: 1; transform: none; }
+
+    /* ── About ── */
+    #about { background: #fff; }
+    .about-img-wrap { position: relative; }
+    .about-img-placeholder {
+      width: 100%; aspect-ratio: 4/3;
+      background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+      border-radius: 20px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+    }
+    .about-img-placeholder span.icon { font-size: 3rem; }
+    .about-img-placeholder span.lbl { font-size: 0.7rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: #3b82f6; }
+    .about-badge {
+      position: absolute; bottom: -20px; right: -16px;
+      background: var(--blue-mid); color: #fff;
+      border-radius: 14px; padding: 14px 20px; text-align: center;
+      box-shadow: 0 8px 24px rgba(37,99,235,0.3);
+    }
+    .about-badge .bnum { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 600; }
+    .about-badge .blbl { font-size: 0.68rem; opacity: 0.8; margin-top: 2px; }
+    .pillar { display: flex; gap: 12px; align-items: flex-start; }
+    .pillar-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--blue-mid); margin-top: 6px; flex-shrink: 0; }
+    .pillar p { font-size: 0.875rem; color: #475569; line-height: 1.7; }
+    .pillar strong { font-weight: 500; color: #0f172a; }
+    .stat-num { font-family: 'Playfair Display', serif; font-size: 1.9rem; font-weight: 600; color: var(--blue-mid); }
+    .stat-lbl { font-size: 0.7rem; color: var(--slate-soft); margin-top: 3px; }
+
+    /* ── Contact ── */
+    #contact { background: #f8faff; }
+    .info-panel {
+      border-radius: 16px; padding: 40px 32px;
+      background: linear-gradient(150deg, #1d4ed8, var(--blue-mid) 60%, var(--blue-light));
+      color: #fff; display: flex; flex-direction: column; gap: 28px;
+    }
+    .info-panel .panel-title { font-family: 'Playfair Display', serif; font-size: 1.35rem; font-weight: 600; margin-bottom: 4px; }
+    .info-panel .panel-sub { font-size: 0.825rem; font-weight: 300; opacity: 0.7; line-height: 1.6; }
+    .info-divider { height: 0.5px; background: rgba(255,255,255,0.2); }
+    .info-row { display: flex; gap: 14px; align-items: flex-start; }
+    .info-icon-wrap { width: 36px; height: 36px; border-radius: 10px; background: rgba(255,255,255,0.15); display: flex; align-items: center; justify-content: center; font-size: 0.9rem; flex-shrink: 0; }
+    .info-item-label { font-size: 0.6rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.6; margin-bottom: 3px; }
+    .info-item-val { font-size: 0.825rem; line-height: 1.6; }
+    .form-panel { background: #fff; border: 0.5px solid #e2e8f0; border-radius: 16px; padding: 40px 36px; }
+    .form-label { font-size: 0.7rem; font-weight: 500; color: #64748b; letter-spacing: 0.03em; display: block; margin-bottom: 6px; }
+    .form-input {
+      width: 100%; box-sizing: border-box;
+      background: #f8faff; border: 0.5px solid #cbd5e1; border-radius: 10px;
+      padding: 11px 14px; font-family: 'DM Sans', sans-serif; font-size: 0.875rem; font-weight: 300; color: #0f172a;
+      outline: none; transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .form-input:focus { border-color: var(--blue-mid); box-shadow: 0 0 0 3px rgba(37,99,235,0.1); }
+    .form-submit {
+      width: 100%; margin-top: 20px;
+      background: var(--blue-mid); color: #fff;
+      font-family: 'DM Sans', sans-serif; font-size: 0.875rem; font-weight: 500;
+      border: none; border-radius: 10px; padding: 14px;
+      cursor: pointer; transition: background 0.15s, transform 0.15s;
+      box-shadow: 0 4px 14px rgba(37,99,235,0.2);
+    }
+    .form-submit:hover { background: #1d4ed8; transform: translateY(-1px); }
+    .form-privacy { font-size: 0.68rem; color: var(--slate-soft); text-align: center; margin-top: 12px; }
+
+    /* ── Footer ── */
+    footer { background: #0f172a; color: #94a3b8; text-align: center; padding: 40px 24px; }
+    footer .footer-logo { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 600; color: #fff; margin-bottom: 6px; }
+    footer .footer-logo span { color: #60a5fa; }
+    footer p { font-size: 0.8rem; }
+
+    /* ── Responsive ── */
+    @media (max-width: 768px) {
+      .trust-bar { gap: 28px; }
+      .hero { padding: 120px 20px 72px; }
+      section { padding: 72px 20px; }
+      .form-panel { padding: 28px 20px; }
+      .info-panel { padding: 28px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ======= NAVIGATION ======= -->
+  <nav>
+    <div style="max-width:1152px; margin:0 auto; padding:16px 24px; display:flex; align-items:center; justify-content:space-between;">
+      <span class="logo">Pearl<span>Smile</span></span>
+      <div style="display:flex; gap:32px; align-items:center;" class="hidden md:flex">
+        <a href="#services" class="nav-link">Services</a>
+        <a href="#about"    class="nav-link">About</a>
+        <a href="#contact"  class="nav-link">Contact</a>
+      </div>
+      <a href="#contact" class="cta-btn hidden md:inline-block">Book Appointment</a>
+    </div>
+  </nav>
+
+  <!-- ======= HERO SECTION ======= -->
+  <section class="hero">
+    <div style="max-width:680px; margin:0 auto;" class="fade-in">
+      <span class="hero-badge">● Your Smile, Our Passion</span>
+      <h1>Exceptional Dental Care<br/>for a <em>Lifetime</em> of Smiles</h1>
+      <p class="sub">Modern dentistry in a calm, welcoming environment — from routine check-ups to complete smile transformations.</p>
+      <div style="display:flex; gap:14px; justify-content:center; flex-wrap:wrap;">
+        <a href="#contact" class="hero-btn-primary">Book a Visit</a>
+        <a href="#services" class="hero-btn-ghost">Explore Services</a>
+      </div>
+      <div class="trust-bar">
+        <div><div class="num">15+</div><div class="lbl">Years of care</div></div>
+        <div><div class="num">8,000+</div><div class="lbl">Happy patients</div></div>
+        <div><div class="num">98%</div><div class="lbl">Satisfaction rate</div></div>
+        <div><div class="num">24/7</div><div class="lbl">Emergency line</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= SERVICES SECTION ======= -->
+  <section id="services">
+    <div style="max-width:1100px; margin:0 auto;">
+      <div style="text-align:center; margin-bottom:52px;">
+        <p class="section-eyebrow">What We Offer</p>
+        <h2 class="section-title">Our <span>Services</span></h2>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:20px;">
+
+        <div class="svc-card">
+          <div class="svc-icon">🪥</div>
+          <h3>General Dentistry</h3>
+          <p>Routine exams, cleanings, fillings, and preventive care to keep your mouth healthy every day.</p>
+          <span class="svc-link">Learn more →</span>
+        </div>
+
+        <div class="svc-card">
+          <div class="svc-icon">✨</div>
+          <h3>Teeth Whitening</h3>
+          <p>Professional in-office whitening for a brighter, more confident smile in just one session.</p>
+          <span class="svc-link">Learn more →</span>
+        </div>
+
+        <div class="svc-card">
+          <div class="svc-icon">🦷</div>
+          <h3>Dental Implants</h3>
+          <p>Permanent, natural-looking replacements for missing teeth that restore function and aesthetics.</p>
+          <span class="svc-link">Learn more →</span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= ABOUT SECTION ======= -->
+  <section id="about">
+    <div style="max-width:1100px; margin:0 auto; display:grid; grid-template-columns:1fr 1fr; gap:72px; align-items:center;">
+
+      <!-- Image -->
+      <div class="about-img-wrap">
+        <div class="about-img-placeholder">
+          <span class="icon">🦷</span>
+          <span class="lbl">Clinic Photo</span>
+        </div>
+        <div class="about-badge">
+          <div class="bnum">15+</div>
+          <div class="blbl">Years of care</div>
+        </div>
+      </div>
+
+      <!-- Text -->
+      <div style="padding-bottom:24px;">
+        <p class="section-eyebrow">Who We Are</p>
+        <h2 class="section-title" style="margin-bottom:24px;">Dentistry with<br/><em>Heart & Expertise</em></h2>
+        <p style="font-size:0.9rem; font-weight:300; color:#475569; line-height:1.8; margin-bottom:28px;">
+          PearlSmile was founded in 2009 with a simple belief — dental care should be comfortable, transparent, and accessible. Our team combines the latest technology with genuine compassion.
+        </p>
+
+        <div style="display:flex; flex-direction:column; gap:14px; margin-bottom:32px;">
+          <div class="pillar"><div class="pillar-dot"></div><p><strong>No unnecessary procedures.</strong> We explain every option so you decide with confidence.</p></div>
+          <div class="pillar"><div class="pillar-dot"></div><p><strong>No surprise bills.</strong> Transparent pricing before any treatment begins.</p></div>
+          <div class="pillar"><div class="pillar-dot"></div><p><strong>Just great dentistry.</strong> Tailored care for every patient, every visit.</p></div>
+        </div>
+
+        <div style="width:40px; height:2px; background:#bfdbfe; border-radius:2px; margin-bottom:28px;"></div>
+
+        <div style="display:flex; gap:36px;">
+          <div><div class="stat-num">98%</div><div class="stat-lbl">Patient satisfaction</div></div>
+          <div><div class="stat-num">6</div><div class="stat-lbl">Specialist dentists</div></div>
+          <div><div class="stat-num">24/7</div><div class="stat-lbl">Emergency line</div></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ======= CONTACT SECTION ======= -->
+  <section id="contact">
+    <div style="max-width:960px; margin:0 auto;">
+      <div style="text-align:center; margin-bottom:52px;">
+        <p class="section-eyebrow">Get in Touch</p>
+        <h2 class="section-title">Book Your <span>Appointment</span></h2>
+      </div>
+
+      <div style="display:grid; grid-template-columns:1fr 1.45fr; gap:28px; align-items:start;">
+
+        <!-- Info Panel -->
+        <div class="info-panel">
+          <div>
+            <p class="panel-title">We'd love to see you</p>
+            <p class="panel-sub">Our team is ready to help you schedule a visit.</p>
+          </div>
+          <div class="info-divider"></div>
+          <div class="info-row">
+            <div class="info-icon-wrap">📍</div>
+            <div><p class="info-item-label">Address</p><p class="info-item-val">24 Nile Corniche St,<br/>Garden City, Cairo, Egypt</p></div>
+          </div>
+          <div class="info-row">
+            <div class="info-icon-wrap">📞</div>
+            <div><p class="info-item-label">Phone</p><p class="info-item-val">+20 2 2345 6789</p></div>
+          </div>
+          <div class="info-row">
+            <div class="info-icon-wrap">✉️</div>
+            <div><p class="info-item-label">Email</p><p class="info-item-val">hello@pearlsmile.clinic</p></div>
+          </div>
+          <div class="info-row">
+            <div class="info-icon-wrap">🕒</div>
+            <div><p class="info-item-label">Hours</p><p class="info-item-val">Mon–Sat: 9:00 AM – 8:00 PM<br/>Sun: 10:00 AM – 4:00 PM</p></div>
+          </div>
+        </div>
+
+        <!-- Form Panel -->
+        <div class="form-panel">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:14px;">
+            <div><label class="form-label">First name</label><input type="text" placeholder="Sara" class="form-input" /></div>
+            <div><label class="form-label">Last name</label><input type="text" placeholder="Ahmed" class="form-input" /></div>
+          </div>
+          <div style="margin-bottom:14px;"><label class="form-label">Email address</label><input type="email" placeholder="sara@example.com" class="form-input" /></div>
+          <div style="margin-bottom:14px;"><label class="form-label">Phone number</label><input type="tel" placeholder="+20 100 000 0000" class="form-input" /></div>
+          <div style="margin-bottom:14px;">
+            <label class="form-label">Service needed</label>
+            <select class="form-input">
+              <option value="">Select a service…</option>
+              <option>General Check-up</option>
+              <option>Teeth Whitening</option>
+              <option>Dental Implants</option>
+              <option>Orthodontics</option>
+              <option>Emergency Care</option>
+            </select>
+          </div>
+          <div>
+            <label class="form-label">Message <span style="font-weight:300; color:#94a3b8;">(optional)</span></label>
+            <textarea rows="3" placeholder="Any notes or questions for us…" class="form-input" style="resize:none;"></textarea>
+          </div>
+          <button class="form-submit">Request Appointment →</button>
+          <p class="form-privacy">Your information is private and never shared.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= FOOTER ======= -->
+  <footer>
+    <div class="footer-logo">Pearl<span>Smile</span> Dental Clinic</div>
+    <p>© 2025 PearlSmile. All rights reserved. · Cairo, Egypt</p>
+  </footer>
+
+</body>
+</html>
